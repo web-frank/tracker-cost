@@ -1,0 +1,362 @@
+[
+  {
+    "id": "ga4",
+    "name": "Google Analytics 4 (gtag.js)",
+    "vendor": "Google",
+    "category": "analytics",
+    "matchers": {
+      "hosts": ["www.googletagmanager.com/gtag/js", "www.google-analytics.com"],
+      "patterns": ["gtag\\(\\s*['\"]config['\"]\\s*,\\s*['\"]G-", "googletagmanager\\.com/gtag/js", "google-analytics\\.com/g/collect"]
+    },
+    "notes": "gtag.js may dynamically load additional Google Ads or GA4 modules at runtime.",
+    "docs-url": "https://developers.google.com/tag-platform/gtagjs"
+  },
+  {
+    "id": "gtm",
+    "name": "Google Tag Manager",
+    "vendor": "Google",
+    "category": "tag-manager",
+    "matchers": {
+      "hosts": ["www.googletagmanager.com/gtm.js", "www.googletagmanager.com/ns.html"],
+      "patterns": ["googletagmanager\\.com/gtm\\.js", "GTM-[A-Z0-9]+"]
+    },
+    "notes": "Tag container; nested tags are not executed without a browser (use --deep to scan container text).",
+    "docs-url": "https://developers.google.com/tag-platform/tag-manager"
+  },
+  {
+    "id": "yandex-metrika",
+    "name": "Yandex Metrika",
+    "vendor": "Yandex",
+    "category": "analytics",
+    "matchers": {
+      "hosts": ["mc.yandex.ru", "mc.yandex.com", "cdn.jsdelivr.net/npm/yandex-metrica-watch"],
+      "patterns": ["mc\\.yandex\\.ru/metrika/tag\\.js", "mc\\.yandex\\.ru/watch/", "ym\\(\\s*\\d+\\s*,\\s*['\"]init['\"]"]
+    },
+    "notes": "May include Webvisor session replay if enabled in counter settings.",
+    "docs-url": "https://yandex.ru/support/metrica/code/counter-initialize.html"
+  },
+  {
+    "id": "plausible",
+    "name": "Plausible Analytics",
+    "vendor": "Plausible Insights",
+    "category": "analytics",
+    "matchers": {
+      "hosts": ["plausible.io"],
+      "patterns": ["plausible\\.io/js/script", "data-domain=.*plausible"]
+    },
+    "notes": "Lightweight, cookie-free web analytics.",
+    "docs-url": "https://plausible.io/docs/plausible-script"
+  },
+  {
+    "id": "umami",
+    "name": "Umami Analytics",
+    "vendor": "Umami Software",
+    "category": "analytics",
+    "matchers": {
+      "hosts": ["cloud.umami.is", "analytics.umami.is"],
+      "patterns": ["umami\\.is/script\\.js", "data-website-id="]
+    },
+    "notes": "Open-source cookie-free analytics; may be self-hosted.",
+    "docs-url": "https://umami.is/docs/collect-data"
+  },
+  {
+    "id": "posthog",
+    "name": "PostHog",
+    "vendor": "PostHog",
+    "category": "analytics",
+    "matchers": {
+      "hosts": ["us.i.posthog.com", "eu.i.posthog.com", "app.posthog.com", "us-assets.i.posthog.com", "eu-assets.i.posthog.com"],
+      "patterns": ["posthog\\.init\\(", "posthog\\.com/static/array\\.js"]
+    },
+    "notes": "Product analytics and optional session replay.",
+    "docs-url": "https://posthog.com/docs/libraries/js"
+  },
+  {
+    "id": "matomo",
+    "name": "Matomo (Piwik)",
+    "vendor": "InnoCraft",
+    "category": "analytics",
+    "matchers": {
+      "hosts": ["cdn.matomo.cloud"],
+      "patterns": ["matomo\\.js", "piwik\\.js", "_paq\\.push\\("]
+    },
+    "notes": "Often self-hosted.",
+    "docs-url": "https://developer.matomo.org/guides/tracking-javascript-guide"
+  },
+  {
+    "id": "hotjar",
+    "name": "Hotjar",
+    "vendor": "Contentsquare",
+    "category": "session-replay",
+    "matchers": {
+      "hosts": ["static.hotjar.com", "script.hotjar.com"],
+      "patterns": ["static\\.hotjar\\.com/c/hotjar-", "_hjSettings"]
+    },
+    "notes": "Heatmaps and session recordings.",
+    "docs-url": "https://help.hotjar.com/hc/en-us/articles/115009336727-How-to-Install-your-Hotjar-Tracking-Code"
+  },
+  {
+    "id": "clarity",
+    "name": "Microsoft Clarity",
+    "vendor": "Microsoft",
+    "category": "session-replay",
+    "matchers": {
+      "hosts": ["www.clarity.ms"],
+      "patterns": ["clarity\\.ms/tag/"]
+    },
+    "notes": "Heatmaps and session replay.",
+    "docs-url": "https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-setup"
+  },
+  {
+    "id": "facebook-pixel",
+    "name": "Meta Pixel (Facebook)",
+    "vendor": "Meta",
+    "category": "pixel",
+    "matchers": {
+      "hosts": ["connect.facebook.net", "www.facebook.com/tr"],
+      "patterns": ["connect\\.facebook\\.net/.*/fbevents\\.js", "fbq\\(\\s*['\"]init['\"]"]
+    },
+    "notes": "Advertising conversion and retargeting pixel.",
+    "docs-url": "https://developers.facebook.com/docs/meta-pixel/get-started"
+  },
+  {
+    "id": "vk-pixel",
+    "name": "VK Pixel (VK Ads)",
+    "vendor": "VK",
+    "category": "pixel",
+    "matchers": {
+      "hosts": ["vk.com/js/api/openapi.js", "vk.com/rtrg", "top-fwz1.mail.ru"],
+      "patterns": ["VK\\.Retargeting\\.Init", "vk\\.com/rtrg\\?p="]
+    },
+    "notes": "VK advertising retargeting pixel.",
+    "docs-url": "https://ads.vk.com/help/articles/pixel"
+  },
+  {
+    "id": "top-mail-ru",
+    "name": "Top.Mail.Ru (VK Ads Counter)",
+    "vendor": "VK",
+    "category": "analytics",
+    "matchers": {
+      "hosts": ["top-fwz1.mail.ru"],
+      "patterns": ["top-fwz1\\.mail\\.ru/js/code\\.js", "top-fwz1\\.mail\\.ru/counter", "_tmr\\.push\\("]
+    },
+    "notes": "Counter and pixel for VK Ads / myTarget.",
+    "docs-url": "https://top.mail.ru/help"
+  },
+  {
+    "id": "liveinternet",
+    "name": "LiveInternet",
+    "vendor": "LiveInternet",
+    "category": "analytics",
+    "matchers": {
+      "hosts": ["counter.yadro.ru"],
+      "patterns": ["counter\\.yadro\\.ru/hit"]
+    },
+    "notes": "Image-beacon traffic counter.",
+    "docs-url": "https://www.liveinternet.ru/add"
+  },
+  {
+    "id": "google-ads",
+    "name": "Google Ads / DoubleClick",
+    "vendor": "Google",
+    "category": "ads",
+    "matchers": {
+      "hosts": ["googleads.g.doubleclick.net", "www.googleadservices.com", "pagead2.googlesyndication.com"],
+      "patterns": ["gtag\\(\\s*['\"]config['\"]\\s*,\\s*['\"]AW-", "pagead2\\.googlesyndication\\.com"]
+    },
+    "notes": "Ad serving and conversion tracking.",
+    "docs-url": "https://developers.google.com/tag-platform/gtagjs/reference"
+  },
+  {
+    "id": "yandex-rsya",
+    "name": "Yandex Advertising Network (RTB)",
+    "vendor": "Yandex",
+    "category": "ads",
+    "matchers": {
+      "hosts": ["yandex.ru/ads/system/context.js", "an.yandex.ru"],
+      "patterns": ["yandex\\.ru/ads/system/context\\.js", "window\\.yaContextCb"]
+    },
+    "notes": "Yandex RTB ad script.",
+    "docs-url": "https://yandex.ru/support2/partner/en/web/units/add-code"
+  },
+  {
+    "id": "amplitude",
+    "name": "Amplitude",
+    "vendor": "Amplitude",
+    "category": "analytics",
+    "matchers": {
+      "hosts": ["cdn.amplitude.com"],
+      "patterns": ["cdn\\.amplitude\\.com/libs/", "amplitude\\.getInstance\\("]
+    },
+    "notes": "Product analytics SDK.",
+    "docs-url": "https://amplitude.com/docs/sdks/analytics/browser/browser-sdk-2"
+  },
+  {
+    "id": "mixpanel",
+    "name": "Mixpanel",
+    "vendor": "Mixpanel",
+    "category": "analytics",
+    "matchers": {
+      "hosts": ["cdn.mxpnl.com"],
+      "patterns": ["cdn\\.mxpnl\\.com/libs/mixpanel", "mixpanel\\.init\\("]
+    },
+    "notes": "Product analytics SDK.",
+    "docs-url": "https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript"
+  },
+  {
+    "id": "segment",
+    "name": "Twilio Segment",
+    "vendor": "Twilio",
+    "category": "tag-manager",
+    "matchers": {
+      "hosts": ["cdn.segment.com"],
+      "patterns": ["cdn\\.segment\\.com/analytics\\.js", "analytics\\.load\\("]
+    },
+    "notes": "Customer data router; downstream destinations load dynamically.",
+    "docs-url": "https://segment.com/docs/connections/sources/catalog/libraries/website/javascript/"
+  },
+  {
+    "id": "tiktok-pixel",
+    "name": "TikTok Pixel",
+    "vendor": "TikTok",
+    "category": "pixel",
+    "matchers": {
+      "hosts": ["analytics.tiktok.com"],
+      "patterns": ["analytics\\.tiktok\\.com/i18n/pixel/events\\.js", "ttq\\.load\\("]
+    },
+    "notes": "Advertising conversion pixel.",
+    "docs-url": "https://ads.tiktok.com/help/article/get-started-pixel"
+  },
+  {
+    "id": "linkedin-insight",
+    "name": "LinkedIn Insight Tag",
+    "vendor": "LinkedIn",
+    "category": "pixel",
+    "matchers": {
+      "hosts": ["snap.licdn.com", "px.ads.linkedin.com"],
+      "patterns": ["snap\\.licdn\\.com/li\\.lms-analytics/insight\\.min\\.js", "_linkedin_partner_id"]
+    },
+    "notes": "B2B ad conversion and audience tag.",
+    "docs-url": "https://www.linkedin.com/help/lms/answer/a427660"
+  },
+  {
+    "id": "x-pixel",
+    "name": "X (Twitter) Pixel",
+    "vendor": "X Corp",
+    "category": "pixel",
+    "matchers": {
+      "hosts": ["static.ads-twitter.com"],
+      "patterns": ["static\\.ads-twitter\\.com/uwt\\.js", "twq\\(\\s*['\"]config['\"]"]
+    },
+    "notes": "Advertising conversion pixel.",
+    "docs-url": "https://business.x.com/en/help/campaign-measurement-and-analytics/conversion-tracking-for-websites"
+  },
+  {
+    "id": "hubspot",
+    "name": "HubSpot Tracking",
+    "vendor": "HubSpot",
+    "category": "analytics",
+    "matchers": {
+      "hosts": ["js.hs-scripts.com", "js-eu1.hs-scripts.com", "js.hs-analytics.net"],
+      "patterns": ["hs-scripts\\.com/\\d+\\.js", "hs-analytics\\.net"]
+    },
+    "notes": "CRM and marketing analytics script.",
+    "docs-url": "https://knowledge.hubspot.com/reports/install-the-hubspot-tracking-code"
+  },
+  {
+    "id": "intercom",
+    "name": "Intercom",
+    "vendor": "Intercom",
+    "category": "analytics",
+    "matchers": {
+      "hosts": ["widget.intercom.io", "js.intercomcdn.com"],
+      "patterns": ["widget\\.intercom\\.io/widget/", "window\\.intercomSettings"]
+    },
+    "notes": "Customer messaging widget and behavioral tracking.",
+    "docs-url": "https://developers.intercom.com/installing-intercom/web/installation"
+  },
+  {
+    "id": "cloudflare-analytics",
+    "name": "Cloudflare Web Analytics",
+    "vendor": "Cloudflare",
+    "category": "analytics",
+    "matchers": {
+      "hosts": ["static.cloudflareinsights.com"],
+      "patterns": ["static\\.cloudflareinsights\\.com/beacon\\.min\\.js"]
+    },
+    "notes": "Privacy-focused RUM beacon.",
+    "docs-url": "https://developers.cloudflare.com/analytics/web-analytics/"
+  },
+  {
+    "id": "fathom",
+    "name": "Fathom Analytics",
+    "vendor": "Conva Ventures",
+    "category": "analytics",
+    "matchers": {
+      "hosts": ["cdn.usefathom.com"],
+      "patterns": ["cdn\\.usefathom\\.com/script\\.js"]
+    },
+    "notes": "Cookie-free web analytics.",
+    "docs-url": "https://usefathom.com/docs/script/embed"
+  },
+  {
+    "id": "heap",
+    "name": "Heap Analytics",
+    "vendor": "Contentsquare",
+    "category": "analytics",
+    "matchers": {
+      "hosts": ["cdn.heapanalytics.com"],
+      "patterns": ["cdn\\.heapanalytics\\.com/js/heap-", "heap\\.load\\("]
+    },
+    "notes": "Autocapture product analytics.",
+    "docs-url": "https://developers.heap.io/docs/web"
+  },
+  {
+    "id": "fullstory",
+    "name": "FullStory",
+    "vendor": "FullStory",
+    "category": "session-replay",
+    "matchers": {
+      "hosts": ["edge.fullstory.com", "rs.fullstory.com"],
+      "patterns": ["edge\\.fullstory\\.com/s/fs\\.js", "window\\['_fs_org'\\]"]
+    },
+    "notes": "Session replay and digital experience analytics.",
+    "docs-url": "https://help.fullstory.com/hc/en-us/articles/360020623514"
+  },
+  {
+    "id": "crazyegg",
+    "name": "Crazy Egg",
+    "vendor": "Crazy Egg",
+    "category": "session-replay",
+    "matchers": {
+      "hosts": ["script.crazyegg.com"],
+      "patterns": ["script\\.crazyegg\\.com/pages/scripts/"]
+    },
+    "notes": "Heatmaps and recordings.",
+    "docs-url": "https://support.crazyegg.com/hc/en-us/articles/360000181515"
+  },
+  {
+    "id": "roistat",
+    "name": "Roistat",
+    "vendor": "Roistat",
+    "category": "analytics",
+    "matchers": {
+      "hosts": ["cloud.roistat.com"],
+      "patterns": ["cloud\\.roistat\\.com/dist/module\\.js", "roistat\\.com/api/site/1\\.0/"]
+    },
+    "notes": "End-to-end marketing analytics.",
+    "docs-url": "https://help.roistat.com/hc/ru/articles/360018893780"
+  },
+  {
+    "id": "calltouch",
+    "name": "Calltouch",
+    "vendor": "Calltouch",
+    "category": "analytics",
+    "matchers": {
+      "hosts": ["mod.calltouch.ru"],
+      "patterns": ["mod\\.calltouch\\.ru/init\\.js"]
+    },
+    "notes": "Call tracking and marketing analytics.",
+    "docs-url": "https://www.calltouch.ru/support/ustanovka-skripta-calltouch/"
+  }
+]

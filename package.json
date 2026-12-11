@@ -1,0 +1,61 @@
+{
+  "name": "tracker-cost",
+  "version": "0.1.0",
+  "description": "Measure how many kilobytes, requests, domains, and cookies analytics and ad trackers add to a web page.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "tracker-cost": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "data"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "Daniel Raskopin",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/web-frank/tracker-cost.git"
+  },
+  "homepage": "https://github.com/web-frank/tracker-cost#readme",
+  "bugs": {
+    "url": "https://github.com/web-frank/tracker-cost/issues"
+  },
+  "keywords": [
+    "analytics",
+    "trackers",
+    "performance",
+    "privacy",
+    "audit",
+    "cli",
+    "web-perf"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
